@@ -451,7 +451,8 @@ themeBtn.addEventListener('click',()=>applyTheme(document.documentElement.getAtt
 /* ---------------- 방문자 카운터 (CounterAPI, 백엔드 없이) ---------------- */
 /* 브라우저당 하루 1회만 +1 → 새로고침 도배 방지, '방문자 수'에 가깝게 */
 (function(){
-  const NS='parenting-notes-yunsc117-v1';
+  if(location.protocol==='file:') return;   // 로컬 미리보기(육아노트.html)는 집계 제외 → github.io 방문만 카운트
+  const NS='bangtan-yuga-yunsc117';          // 실집계용 네임스페이스 (0부터 시작)
   const API='https://api.counterapi.dev/v1/'+NS+'/';
   const fmt=n=> (n==null?'–':Number(n).toLocaleString('en-US'));
   function ymd(){ const d=new Date();
